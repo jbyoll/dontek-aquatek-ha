@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.16.3] - 2026-12-14
+
+### Changed
+- The integration is now in the HACS default list. The README's install steps lead with
+  searching for it in HACS; adding it as a custom repository is kept as a fallback. No
+  functional changes.
+
 ## [0.16.2] - 2026-12-10
 
 ### Changed
