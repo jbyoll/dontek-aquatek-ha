@@ -64,7 +64,8 @@ class HeaterClimate(DontekEntity, ClimateEntity):
         | getattr(ClimateEntityFeature, "TURN_ON", 0)
         | getattr(ClimateEntityFeature, "TURN_OFF", 0)
     )
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    # native_* names (HA 2026.11+): HA converts to the user's unit itself
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_target_temperature_step = 0.5
     _attr_min_temp = HEATER_MIN_TEMP
     _attr_max_temp = HEATER_MAX_TEMP
@@ -96,11 +97,11 @@ class HeaterClimate(DontekEntity, ClimateEntity):
         return HVACAction.HEATING if active == 1 else HVACAction.IDLE
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         return water_temp_c(self.coordinator.data or {})
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         raw = self.reg(heater_setpoint_reg(self.coordinator.data or {}))
         if raw is None:
             return None

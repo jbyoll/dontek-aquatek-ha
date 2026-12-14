@@ -1,7 +1,7 @@
 {
   "name": "Dontek Aquatek Pool Controller (Unofficial)",
   "render_readme": true,
-  "homeassistant": "2024.1.0",
+  "homeassistant": "2026.11.0",
   "country": [
     "AU"
   ]
