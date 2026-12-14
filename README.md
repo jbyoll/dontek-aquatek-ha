@@ -11,7 +11,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-unofficial-orange.svg?style=for-the-badge" alt="Unofficial">
-  <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge" alt="HACS Custom"></a>
+  <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=for-the-badge" alt="HACS Default"></a>
   <a href="https://github.com/jbyoll/dontek-aquatek-ha/releases"><img src="https://img.shields.io/github/v/release/jbyoll/dontek-aquatek-ha?style=for-the-badge" alt="Release"></a>
   <a href="https://github.com/jbyoll/dontek-aquatek-ha/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/jbyoll/dontek-aquatek-ha/validate.yml?style=for-the-badge&label=validate" alt="Validate"></a>
   <a href="https://github.com/jbyoll/dontek-aquatek-ha/blob/main/LICENSE"><img src="https://img.shields.io/github/license/jbyoll/dontek-aquatek-ha?style=for-the-badge" alt="License"></a>
@@ -73,9 +73,17 @@ same hardware with different labels.
 
 [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jbyoll&repository=dontek-aquatek-ha&category=integration)
 
-1. **HACS → ⋮ → Custom repositories** → add `jbyoll/dontek-aquatek-ha`, category **Integration**.
-2. Install **Dontek Aquatek Pool Controller** and **restart Home Assistant**.
+1. In **HACS**, search for **Dontek Aquatek Pool Controller** (or use the button above) and select **Download**.
+2. **Restart Home Assistant**.
 3. **Settings → Devices & Services → Add Integration → Dontek Aquatek**.
+
+<details>
+<summary>Not showing in HACS search? Add it as a custom repository</summary>
+
+1. **HACS → ⋮ → Custom repositories** → add `jbyoll/dontek-aquatek-ha`, category **Integration**.
+2. Install **Dontek Aquatek Pool Controller** and **restart Home Assistant**, then add the integration as in step 3 above.
+
+</details>
 
 ### Manual
 
