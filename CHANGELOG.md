@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.16.4] - 2026-12-15
+
+### Changed
+- The heater uses Home Assistant's new climate temperature names
+  (`native_current_temperature`, `native_target_temperature`,
+  `_attr_native_temperature_unit`). This clears the deprecation warning in the log; the
+  old names stop working in Home Assistant 2027.11.
+- Needs Home Assistant 2026.11 or later (when those names were added). Older versions
+  stay on 0.16.3.
+
 ## [0.16.3] - 2026-12-14
 
 ### Changed
