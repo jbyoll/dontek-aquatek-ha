@@ -114,10 +114,13 @@ control goes through Dontek's AWS cloud:
 
 ### Register map
 
+The registers this integration uses are below. A fuller map, read from the Aquatek app and marked
+by how each entry is known, is in [docs/register-map.md](https://github.com/jbyoll/dontek-aquatek-ha/blob/main/docs/register-map.md).
+
 | Reading / control | Register | Encoding |
 |---|---|---|
 | Water temperature | `79` (fallback `57545`) | °C = raw ÷ 2 (fallback: raw ÷ 256) |
-| Pump mode (Hayward VSP) | `65485` | `0` = Off · `1025` = On · `65535` = Auto |
+| Pump mode (Hayward VSP) | `65485` | `0` = Off · `1025` = On at Speed 4 (`257` / `513` / `769` = Speed 1 / 2 / 3) · `65535` = Auto |
 | Socket 1–8 mode | `65336`–`65343` | `0` = Off · `1` = On · `2` = Auto (`65336` = Socket 1 / Filter pump) |
 | Socket 1–8 appliance type | `65323`–`65330` | index into the app's list: `0` None · `1` Sanitiser · `2` Filter Pump · `3` Cleaning Pump · `4` Blower · `5` Pool Light · `6` Spa Light · `7` Garden Light · `8` Water Feature · `9` Solar · `10` Other · `11` Always On · `12` Jet Pump · `13` Heating Pump (ind.) · `14` UV Sanitiser |
 | Socket 1–8 name | 8 registers each from `57344` (Socket n = `57344 + 8 × (n − 1)`) | ASCII, 2 characters per register, max 16. The app writes all 8 in one message, zero padded; empty = all `0` |
@@ -134,15 +137,15 @@ control goes through Dontek's AWS cloud:
 | Filter Time enable mask | `65318` | **bitmask** — bit 0 = FT1 … bit 3 = FT4 (`1` = FT1 only, `15` = all four) |
 | Filter Time start / end | FT1 `65319`/`65320` · FT2 `65321`/`65322` · FT3 `65469`/`65470` · FT4 `65471`/`65472` | hour × 256 + minute (08:00 = 2048) |
 | Filter Time speed | FT1 `65473` · FT2 `65474` · FT3 `65475` · FT4 `65476` | 0–3 → Speed 1–4 |
-| Heater on/off | `65348` | `0` = Off · `1` = On (no Auto in the app) |
+| Heater on/off | `65348` | `0` = Off · `1` = On · `2` = Auto (in the Aquatek and Pool+ apps) |
 | Heater setpoint (pool) | `65447` | °C × 2 (`80` = 40.0 °C) |
 | Heater setpoint (spa) | `65441` | °C × 2 (`74` = 37.0 °C); used while Pool/Spa mode is Spa |
 | Run til heated (setting) | `65500` | `0` / `1` |
 | Heater active (calling for heat) | `172` | `0` / `1` (`2` seen on a unit with no heater) |
 | Water feature (legacy) | `65345` | valve 2's mode; see Valve 1–4 mode |
 | Light colour (per socket) | socket n: `65348 + n` (`65349` socket 1, `65350` socket 2, …) | high byte = light type, low byte = colour. Type `3` (Aquaquip Instatouch): `0` Blue · `1` Aqua · `2` Green · `3` Gold · `4` Magenta · `5` Red · `6` White · `7` Seaside · `8` Slow scroll · `9` Fast scroll · `10` Fireworks · `11` Disco · `12` Flash (`768` = Blue). Type `6` (SPA Electric Multi Plus): `0` Blue · `1` Magenta · `2` Red · `3` Lime · `4` Green · `5` Aqua · `6` White · `7` Oceanic Views · `8` Transcendence · `9` Outback · `10` Spring Equinox (`1536` = Blue). `0` on sockets that aren't lights |
-| pH (chemistry module) | `173` (copy in `182`) | pH × 10 (`78` = 7.8) |
-| ORP (chemistry module) | `174` (copy in `183`) | mV ÷ 10 (`66` = 660 mV) |
+| pH (chemistry module) | `173` (last settled reading; `182` = right now) | pH × 10 (`78` = 7.8) |
+| ORP (chemistry module) | `174` (last settled reading; `183` = right now) | mV ÷ 10 (`66` = 660 mV) |
 | pH set point | `65503` | pH × 10 (`74` = 7.4); the app steps 0.2 |
 | ORP set point | `65502` | mV ÷ 10 (`73` = 730 mV); the app steps 20 mV |
 | Run Once (one-shot) | enable `57630` · start `57650` · end `57670` | mapped, not yet exposed as entities |
